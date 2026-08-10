@@ -2,6 +2,10 @@ command:
   - "python"
   - "weather_mcp_server.py"
 
+env:
+  - name: ENABLE_STREAMABLE_HTTP
+    value: "true"
+
 resources:
   - name: requirements
     source:

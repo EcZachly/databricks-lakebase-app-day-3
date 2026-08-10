@@ -172,9 +172,9 @@ def _fetch_daily(loc: dict, days: int) -> list[dict]:
         return [
             {
                 "date": date,
-                "high_f": daily["temperature_2m_max"][i],
-                "low_f": daily["temperature_2m_min"][i],
-                "precipitation_chance_pct": daily["precipitation_probability_max"][i],
+                "high_f": daily["temperature_2m_max"][i] if daily["temperature_2m_max"][i] is not None else 0,
+                "low_f": daily["temperature_2m_min"][i] if daily["temperature_2m_min"][i] is not None else 0,
+                "precipitation_chance_pct": daily["precipitation_probability_max"][i] if daily["precipitation_probability_max"][i] is not None else 0,
                 "conditions": weather_code_to_text(daily["weather_code"][i]),
             }
             for i, date in enumerate(daily["time"])

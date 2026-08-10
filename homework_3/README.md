@@ -100,12 +100,111 @@ or `curl` against `http://localhost:8000` to sanity-check the tools before deplo
 6. Deploy the agent and chat with it. Capture at least 3 distinct natural-language
    questions and the agent's tool calls + final answers below.
 
-## Demo transcript
+## Demo
 
-_(Filled in after testing the deployed agent.)_
+The following interactions demonstrate the deployed Agent Bricks agent successfully using all three MCP weather tools:
 
-### Question 1
+### 1. What is the weather like in Seattle, WA right now?
 
-### Question 2
+**Tool call:** `get_current_weather`
+```json
+{"location": "Seattle, WA"}
+```
 
-### Question 3
+**Tool response:**
+```json
+{
+  "location": "Seattle, Washington, United States",
+  "temperature_f": 61.0,
+  "feels_like_f": 59.2,
+  "humidity_pct": 75,
+  "wind_mph": 6.4,
+  "conditions": "Clear sky",
+  "as_of": "2026-08-09T23:15"
+}
+```
+
+**Agent response:**
+> The current weather in Seattle, WA is:
+> 
+> Temperature: 61°F (feels like 59°F)  
+> Conditions: Clear sky  
+> Humidity: 75%  
+> Wind: 6.4 mph
+> 
+> The weather data is as of August 9, 2026 at 11:15 PM local time. It's a pleasant evening with clear skies and mild temperatures.
+
+### 2. What is the 5 day forecast for Portland, OR?
+
+**Tool call:** `get_forecast`
+```json
+{"location": "Portland, OR", "days": 5}
+```
+
+**Tool response:**
+```json
+[
+  {"date":"2026-08-09","high_f":84.1,"low_f":58.4,"precipitation_chance_pct":0,"conditions":"Overcast"},
+  {"date":"2026-08-10","high_f":83.2,"low_f":57.9,"precipitation_chance_pct":1,"conditions":"Clear sky"},
+  {"date":"2026-08-11","high_f":85.5,"low_f":58.1,"precipitation_chance_pct":1,"conditions":"Clear sky"},
+  {"date":"2026-08-12","high_f":76.2,"low_f":64.3,"precipitation_chance_pct":0,"conditions":"Overcast"},
+  {"date":"2026-08-13","high_f":88.8,"low_f":58.6,"precipitation_chance_pct":0,"conditions":"Clear sky"}
+]
+```
+
+**Agent response:**
+> Here's the 5-day forecast for Portland, OR:
+> 
+> **Sunday, August 9**  
+> High: 84°F | Low: 58°F  
+> Conditions: Overcast  
+> Precipitation chance: 0%
+> 
+> **Monday, August 10**  
+> High: 83°F | Low: 58°F  
+> Conditions: Clear sky  
+> Precipitation chance: 1%
+> 
+> **Tuesday, August 11**  
+> High: 86°F | Low: 58°F  
+> Conditions: Clear sky  
+> Precipitation chance: 1%
+> 
+> **Wednesday, August 12**  
+> High: 76°F | Low: 64°F  
+> Conditions: Overcast  
+> Precipitation chance: 0%
+> 
+> **Thursday, August 13**  
+> High: 89°F | Low: 59°F  
+> Conditions: Clear sky  
+> Precipitation chance: 0%
+> 
+> Overall, it looks like a warm and mostly dry week ahead in Portland, with temperatures ranging from the mid-70s to upper 80s and very little chance of rain.
+
+### 3. Do I need rain boots in Austin?
+
+**Tool call:** `get_forecast`
+```json
+{"location": "Austin, TX", "days": 5}
+```
+
+**Tool response:**
+```json
+[
+  {"date":"2026-08-10","high_f":98.9,"low_f":77.9,"precipitation_chance_pct":6,"conditions":"Overcast"},
+  {"date":"2026-08-11","high_f":100.9,"low_f":79.0,"precipitation_chance_pct":2,"conditions":"Overcast"},
+  {"date":"2026-08-12","high_f":104.5,"low_f":77.9,"precipitation_chance_pct":0,"conditions":"Overcast"},
+  {"date":"2026-08-13","high_f":104.9,"low_f":78.3,"precipitation_chance_pct":0,"conditions":"Partly cloudy"},
+  {"date":"2026-08-14","high_f":100.8,"low_f":78.8,"precipitation_chance_pct":1,"conditions":"Light drizzle"}
+]
+```
+
+**Agent response:**
+> Based on the 5-day forecast for Austin, TX, you likely won't need rain boots. Here's what to expect:
+> 
+> * Precipitation chances are very low: ranging from 0-6% over the next 5 days
+> * Mostly dry conditions: Overcast and partly cloudy skies with only light drizzle possible on Friday (August 14) with just a 1% chance
+> * Hot temperatures: Highs will be in the upper 90s to mid-100s°F
+> 
+> The weather will be hot and dry, so rain boots won't be necessary. However, you'll definitely want to stay hydrated and wear sun protection given the extreme heat!

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Weather Lookup</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; }
+    label { display: block; margin-top: 1rem; font-weight: bold; }
+    input { padding: 0.4rem; width: 100%; box-sizing: border-box; }
+    button { margin-top: 0.75rem; padding: 0.5rem 1rem; cursor: pointer; }
+    pre { background: #f4f4f4; padding: 1rem; overflow-x: auto; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Weather Lookup</h1>
+
+  <label for="location">Location (city name, "City, State", zip, or "lat,lon")</label>
+  <input id="location" type="text" placeholder="Austin, Texas" value="Austin, Texas">
+
+  <label for="days">Forecast days (1-16)</label>
+  <input id="days" type="number" min="1" max="16" value="5">
+
+  <label for="date">Date for umbrella check (YYYY-MM-DD)</label>
+  <input id="date" type="text" placeholder="2026-08-10">
+
+  <button onclick="lookup('current')">Current Conditions</button>
+  <button onclick="lookup('forecast')">Forecast</button>
+  <button onclick="lookup('umbrella')">Umbrella?</button>
+
+  <pre id="result">Results will appear here.</pre>
+
+  <script>
+    async function lookup(kind) {
+      const location = encodeURIComponent(document.getElementById('location').value);
+      const days = encodeURIComponent(document.getElementById('days').value);
+      const date = encodeURIComponent(document.getElementById('date').value);
+      let url;
+      if (kind === 'current') url = `/api/current?location=${location}`;
+      if (kind === 'forecast') url = `/api/forecast?location=${location}&days=${days}`;
+      if (kind === 'umbrella') url = `/api/umbrella?location=${location}&date=${date}`;
+
+      const result = document.getElementById('result');
+      result.textContent = 'Loading...';
+      try {
+        const resp = await fetch(url);
+        const data = await resp.json();
+        result.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        result.textContent = 'Request failed: ' + err;
+      }
+    }
+  </script>
+</body>
+</html>
